@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;background:#12091f;color:#fff;overflow:hidden;fon
   s.onload=function(){
     createUnityInstance(canvas,cfg,function(p){prog.style.width=(100*p)+"%";txt.textContent="Cargando... "+Math.round(100*p)+" %"}).then(function(u){
       document.getElementById("cargando").style.display="none";
-      var b=document.getElementById("pc");b.style.display="block";b.onclick=function(){u.SetFullscreen(1)};
+      var b=document.getElementById("pc");b.style.display=(window.top!==window.self)?"none":"block";b.onclick=function(){u.SetFullscreen(1)};
       canvas.focus();document.addEventListener("click",function(){canvas.focus()});
     }).catch(function(e){txt.textContent="No se pudo cargar el juego. Recarga con Ctrl + F5 o prueba otro navegador.";console.error(e)});
   };
